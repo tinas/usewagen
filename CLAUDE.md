@@ -43,6 +43,7 @@ The contributor workflow lives in @CONTRIBUTING.md. This file holds what applies
 - Code blocks in the docs are `ts twoslash`, type-checked at build. Setup lines go above `// ---cut---`. A hidden file that augments `usewagen` is `.ts`, since twoslash skips errors in `.d.ts`, and a block that only augments `usewagen` needs a hidden file that imports it. The twoslash `paths` map `vite` to the copy in `docs`, because checking the package's plugin against a second copy crashes TypeScript 5.9.
 - TypeDoc writes `docs/api` (gitignored) before `dev` and `build`, one page per symbol, linked to its source on GitHub at the built commit. The sidebar is read from `docs/api/typedoc-sidebar.json`, which nests the subpath modules under `usewagen` because their names share that prefix, so `apiSidebar` in the config lifts them to the top level.
 - At build, `docs/.vitepress/page-markdown.ts` writes every page as plain Markdown next to its HTML, plus `llms.txt` and `llms-full.txt`, and in dev a middleware serves the same files; the Copy page button copies that Markdown. A page that uses a Markdown extension or component it does not know yet needs a case there, or the syntax leaks into what agents read.
+- `og:image` is the site's absolute URL, since most link previews ignore a relative one. `docs/public/og-image.png` is rendered from `docs/.vitepress/og-image.html` at 1200×630 with headless Chrome (`--window-size=1200,630 --force-device-scale-factor=1 --allow-file-access-from-files --screenshot`), so a change to the template needs a new render.
 
 ## Open work
 

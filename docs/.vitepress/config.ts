@@ -13,6 +13,8 @@ const DESCRIPTION = 'Reactive state for URL and storage in Vue.'
 
 const SITE_URL = 'https://usewagen.dev'
 
+const OG_IMAGE = `${SITE_URL}/og-image.png`
+
 const REPOSITORY = 'https://github.com/tinas/usewagen'
 
 const PACKAGE_SOURCES = {
@@ -127,7 +129,12 @@ export default defineConfig({
     ['meta', { property: 'og:url', content: SITE_URL }],
     ['meta', { property: 'og:title', content: 'usewagen' }],
     ['meta', { property: 'og:description', content: DESCRIPTION }],
-    ['meta', { name: 'twitter:card', content: 'summary' }],
+    ['meta', { property: 'og:image', content: OG_IMAGE }],
+    ['meta', { property: 'og:image:width', content: '1200' }],
+    ['meta', { property: 'og:image:height', content: '630' }],
+    ['meta', { property: 'og:image:alt', content: 'usewagen: reactive state for URL and storage' }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { name: 'twitter:image', content: OG_IMAGE }],
     ['meta', { name: 'twitter:creator', content: '@tinasdev' }],
   ],
 
