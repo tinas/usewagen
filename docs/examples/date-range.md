@@ -32,7 +32,7 @@ the URL and nothing beside it.
 When the shape of the URL is yours to choose, the pair can be one param, and then the parser
 owns the rule.
 
-```ts
+```ts twoslash
 import { defineParser, parseAsDate } from 'usewagen'
 import { useRouteState } from 'usewagen/router'
 

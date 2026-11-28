@@ -1,35 +1,10 @@
 {
   "compilerOptions": {
-    "target": "esnext",
-    "lib": ["ESNext", "DOM"],
-    "moduleDetection": "force",
-    "module": "esnext",
-    "moduleResolution": "bundler",
-    "resolveJsonModule": true,
-    "types": ["node", "vite/client"],
-    "strict": true,
-    "noUnusedLocals": true,
-    "declaration": true,
     "noEmit": true,
+    "module": "nodenext",
+    "moduleResolution": "nodenext",
     "allowImportingTsExtensions": true,
-    "esModuleInterop": true,
-    "isolatedModules": true,
-    "verbatimModuleSyntax": true,
-    "skipLibCheck": true,
-    "paths": {
-      "usewagen": ["./src/index.ts"],
-      "usewagen/router": ["./src/router/index.ts"],
-      "usewagen/storage": ["./src/storage/index.ts"]
-    }
+    "esModuleInterop": true
   },
-  "include": [
-    "src",
-    "tests",
-    "client.d.ts",
-    "vite.config.ts",
-    "docs/.vitepress/components/*.vue",
-    "docs/.vitepress/*.ts",
-    "docs/.vitepress/theme",
-    "docs/examples/demos/*.vue"
-  ]
+  "include": ["vite.config.ts"]
 }

@@ -2,8 +2,10 @@ node_modules
 dist
 docs/.vitepress/dist
 docs/.vitepress/cache
+docs/api
 *.log
 .DS_Store
+.claude/worktrees/
 !.vscode/
 !.vscode/settings.json
 !.vscode/extensions.json
