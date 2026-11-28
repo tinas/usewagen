@@ -7,7 +7,7 @@ handling that the states rely on.
 The local and the session instance are created for you, so an instance is something you
 build only to reach the entries directly or to put a store of your own behind them.
 
-```ts
+```ts twoslash
 import { createLocalStorage, createMemoryStorage, createSessionStorage } from 'usewagen/storage'
 
 const local = createLocalStorage({ prefix: 'app:' })
@@ -20,7 +20,12 @@ has instead of a browser storage.
 
 An instance can back a single state or the whole app.
 
-```ts
+```ts twoslash
+import { createWagen } from 'usewagen'
+import { createMemoryStorage, useStorage } from 'usewagen/storage'
+
+const memory = createMemoryStorage()
+// ---cut---
 const seen = useStorage({ key: 'seen', storage: memory })
 
 createWagen({ storage: { session: memory } })
@@ -31,7 +36,11 @@ createWagen({ storage: { session: memory } })
 An instance reads and writes raw strings, with no parser in the way, under the prefix it was
 given.
 
-```ts
+```ts twoslash
+import { createLocalStorage } from 'usewagen/storage'
+
+const local = createLocalStorage({ prefix: 'app:' })
+// ---cut---
 local.setItem('theme', 'dark')
 local.getItem('theme') // 'dark'
 local.has('theme') // true
@@ -42,14 +51,22 @@ local.keys() // ['theme']
 an entry another app wrote on the same origin is not in it. `clear` follows the same rule,
 which is what makes a sign out safe to write.
 
-```ts
+```ts twoslash
+import { createLocalStorage } from 'usewagen/storage'
+
+const local = createLocalStorage({ prefix: 'app:' })
+// ---cut---
 local.clear({ except: ['theme'] })
 ```
 
 `subscribe` reports changes, either for one key or for all of them, and returns the function
 that stops listening.
 
-```ts
+```ts twoslash
+import { createLocalStorage } from 'usewagen/storage'
+
+const local = createLocalStorage({ prefix: 'app:' })
+// ---cut---
 const stop = local.subscribe('theme', () => {
   document.documentElement.dataset.theme = local.getItem('theme') ?? 'light'
 })
@@ -59,7 +76,7 @@ Changes made in another tab arrive the same way as local ones. When a tab clears
 in one go there is no single key to report, so every keyed listener runs and a listener
 without a key is handed `null`.
 
-[Storage instances](/api/storage-instances) lists every member.
+[StorageInstance](/api/usewagen/storage/interfaces/StorageInstance) lists every member.
 
 ## A storage of your own
 
@@ -67,7 +84,7 @@ without a key is handed `null`.
 The adapter is four functions over something that answers right away, from a `Map` you keep
 around to a store the host application hands you.
 
-```ts
+```ts twoslash
 import { createStorage } from 'usewagen/storage'
 
 const store = new Map<string, string>()
@@ -92,7 +109,11 @@ for the browser's `storage` event. Below, the same `Map` is kept in step across 
 `BroadcastChannel`: every write is posted, and a message from another tab is applied to the
 map before the key is reported.
 
-```ts
+```ts twoslash
+import { createStorage } from 'usewagen/storage'
+
+const store = new Map<string, string>()
+// ---cut---
 const channel = new BroadcastChannel('shared')
 
 const shared = createStorage('shared', {

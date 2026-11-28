@@ -1,0 +1,70 @@
+{
+  "name": "usewagen",
+  "version": "0.3.1",
+  "description": "Reactive state for URL and storage in Vue.",
+  "keywords": [
+    "composables",
+    "localstorage",
+    "query-params",
+    "search-params",
+    "sessionstorage",
+    "storage",
+    "type-safe",
+    "url-state",
+    "vue",
+    "vue-router"
+  ],
+  "homepage": "https://usewagen.dev",
+  "bugs": "https://github.com/tinas/usewagen/issues",
+  "license": "MIT",
+  "author": "Ahmet Tinastepe <ahmettinastepe0@gmail.com>",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/tinas/usewagen.git",
+    "directory": "packages/usewagen"
+  },
+  "files": [
+    "client.d.ts",
+    "dist"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./router": "./dist/router/index.mjs",
+    "./storage": "./dist/storage/index.mjs",
+    "./vite": "./dist/vite/index.mjs",
+    "./package.json": "./package.json",
+    "./client": {
+      "types": "./client.d.ts"
+    }
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "check": "vp check",
+    "prepublishOnly": "vp run build"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "typescript": "catalog:",
+    "vite": "catalog:",
+    "vite-plus": "catalog:"
+  },
+  "peerDependencies": {
+    "vite": "^7.3.0 || ^8.0.0",
+    "vue": "^3.5.0 || ^4.0.0",
+    "vue-router": "^4.0.0 || ^5.0.0"
+  },
+  "peerDependenciesMeta": {
+    "vite": {
+      "optional": true
+    },
+    "vue-router": {
+      "optional": true
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://typedoc-plugin-markdown.org/schema.json",
+  "entryPoints": [
+    "../packages/usewagen/src/index.ts",
+    "../packages/usewagen/src/router/index.ts",
+    "../packages/usewagen/src/storage/index.ts",
+    "../packages/usewagen/src/vite/index.ts"
+  ],
+  "tsconfig": "./tsconfig.typedoc.json",
+  "out": "./api",
+  "docsRoot": ".",
+  "plugin": ["typedoc-plugin-markdown", "typedoc-vitepress-theme"],
+  "name": "API Reference",
+  "readme": "none",
+  "entryFileName": "index",
+  "outputFileStrategy": "members",
+  "excludeReferences": true,
+  "excludeInternal": true,
+  "sourceLinkTemplate": "https://github.com/tinas/usewagen/blob/{gitRevision}/{path}#L{line}",
+  "hidePageHeader": true,
+  "hideBreadcrumbs": true,
+  "useCodeBlocks": true,
+  "parametersFormat": "table",
+  "interfacePropertiesFormat": "table",
+  "typeDeclarationFormat": "table",
+  "sidebar": {
+    "autoConfiguration": true,
+    "format": "vitepress",
+    "pretty": false,
+    "collapsed": true
+  },
+  "categorizeByGroup": false,
+  "categoryOrder": [
+    "Instance",
+    "Parsers",
+    "Defining Parsers",
+    "Route State",
+    "Route States",
+    "Route Hash",
+    "Storage State",
+    "Storage Instances",
+    "Vite Plugin",
+    "Types",
+    "*"
+  ],
+  "navigation": {
+    "includeCategories": true,
+    "includeGroups": false
+  },
+  "validation": {
+    "notExported": true,
+    "invalidLink": true
+  },
+  "treatValidationWarningsAsErrors": true,
+  "intentionallyNotExported": [
+    "Exact",
+    "MissingConfig",
+    "NamedParserRef",
+    "NotStorageState",
+    "ReactiveFields",
+    "ReactiveOptions",
+    "Refs",
+    "Registered",
+    "ResolveInputValue",
+    "ResolveInputWritable",
+    "StatePatch",
+    "StateSnapshot"
+  ],
+  "kindSortOrder": ["Function", "Variable", "Interface", "TypeAlias"]
+}

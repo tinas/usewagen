@@ -14,7 +14,7 @@ The plugin needs Vite 7.3 or 8. Nothing else in the library does.
 
 It scans the folders you name, resolved from the Vite root.
 
-```ts [vite.config.ts]
+```ts twoslash [vite.config.ts]
 import { defineConfig } from 'vite'
 import { usewagen } from 'usewagen/vite'
 
@@ -28,7 +28,19 @@ export default defineConfig({
 The plugin serves everything it found from `virtual:usewagen/parsers`. Nothing is registered
 until that module reaches `createWagen`, so this step is the one that makes the names work.
 
-```ts [main.ts]
+```ts twoslash [main.ts]
+// @filename: shims.d.ts
+/// <reference types="usewagen/client" />
+
+declare module '*.vue' {
+  import type { DefineComponent } from 'vue'
+
+  const component: DefineComponent
+  export default component
+}
+
+// @filename: main.ts
+// ---cut---
 import { createApp } from 'vue'
 import { createWagen } from 'usewagen'
 import { parsers } from 'virtual:usewagen/parsers'
@@ -41,7 +53,7 @@ createApp(App).use(wagen).mount('#app')
 
 ### 3. Write parsers in the folder
 
-```ts [src/parsers/slug.ts]
+```ts twoslash [src/parsers/slug.ts]
 import { defineParser } from 'usewagen'
 
 export const parseAsSlug = defineParser<string>({
@@ -51,7 +63,26 @@ export const parseAsSlug = defineParser<string>({
 
 From there a parser is a name, and the name carries its type.
 
-```ts
+```ts twoslash
+// @filename: src/parsers/slug.ts
+import { defineParser } from 'usewagen'
+
+export const parseAsSlug = defineParser<string>({
+  parse: raw => (/^[a-z0-9-]+$/.test(raw) ? raw : null),
+})
+
+// @filename: usewagen-parsers.ts
+export {}
+
+declare module 'usewagen' {
+  interface CustomParsers {
+    parseAsSlug: (typeof import('./src/parsers/slug'))['parseAsSlug']
+  }
+}
+
+// @filename: src/main.ts
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const slug = useRouteState({ key: 'slug', parser: { name: 'parseAsSlug' } })
 ```
 
@@ -68,7 +99,7 @@ another shape. A commented out parser is not registered, and a name a built-in a
 is skipped with a warning. When two files export the same name, the plugin warns and the file
 read last wins.
 
-[Vite plugin](/api/vite) lists the options.
+[WagenPluginOptions](/api/usewagen/vite/interfaces/WagenPluginOptions) lists the options.
 
 ## Types
 
@@ -87,6 +118,6 @@ it the parsers still resolve by name while the app runs, but TypeScript knows th
 names only, so a name of your own becomes an error rather than a typed parser. Declare the
 virtual module yourself in that case.
 
-```ts [env.d.ts]
+```ts twoslash [env.d.ts]
 /// <reference types="usewagen/client" />
 ```

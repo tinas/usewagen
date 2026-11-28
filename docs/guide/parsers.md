@@ -4,7 +4,10 @@ A URL and a storage hold strings. A parser is the pair of functions that turns s
 into the value you want and back again, and it is what decides the type of every state you
 create.
 
-```ts
+```ts twoslash
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const page = useRouteState({ key: 'page', parser: parseAsInteger })
 ```
 
@@ -26,7 +29,9 @@ and from `0` in your code.
 
 Dates come in three forms as well, chosen by how the value should look in the URL.
 
-```ts
+```ts twoslash
+import { parseAsDate } from 'usewagen'
+// ---cut---
 parseAsDate // day=2026-08-30
 parseAsDate.iso() // day=2026-08-30T12:00:00.000Z
 parseAsDate.timestamp() // day=1788091200000
@@ -35,7 +40,10 @@ parseAsDate.timestamp() // day=1788091200000
 A value that may only be one of a few things is narrowed by listing them, which keeps a
 hand edited URL from putting an unknown sort order into your component.
 
-```ts
+```ts twoslash
+import { parseAsStringLiteral } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const sort = useRouteState({
   key: 'sort',
   parser: parseAsStringLiteral(['asc', 'desc']).withDefault('asc'),
@@ -48,7 +56,10 @@ of strings, which is what you have when the values come from an enum.
 
 A list takes the parser of one item, and a separator when the default comma does not suit.
 
-```ts
+```ts twoslash
+import { parseAsArrayOf, parseAsInteger, parseAsString } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const tags = useRouteState({ key: 'tags', parser: parseAsArrayOf(parseAsString) })
 const sizes = useRouteState({ key: 'sizes', parser: parseAsArrayOf(parseAsInteger, ';') })
 ```
@@ -58,17 +69,28 @@ out, and an item the inner parser refuses is dropped rather than spoiling the wh
 
 Anything with a shape of its own goes through JSON, typed by you, since JSON carries no type.
 
-```ts
+```ts twoslash
+import { parseAsJson } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+interface Filter {
+  status: 'open' | 'closed'
+  tags: string[]
+}
+// ---cut---
 const filter = useRouteState({ key: 'filter', parser: parseAsJson<Filter>() })
 ```
 
-[Parsers](/api/parsers) lists every one of them with what it writes.
+[The API reference](/api/usewagen/#parsers) lists every one of them with what it reads.
 
 ## Defaults
 
 `withDefault` says what a missing value means, which makes the ref non-nullable.
 
-```ts
+```ts twoslash
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const page = useRouteState({ key: 'page', parser: parseAsInteger.withDefault(1) })
 ```
 
@@ -80,7 +102,13 @@ removes the param instead of putting it in the URL, since the URL without it alr
 A default can be a function, which is read on every read, for a default that depends on
 something else.
 
-```ts
+```ts twoslash
+import type { Ref } from 'vue'
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+declare const settings: Ref<{ pageSize: number }>
+// ---cut---
 const size = useRouteState({
   key: 'size',
   parser: parseAsInteger.withDefault(() => settings.value.pageSize),
@@ -94,7 +122,10 @@ what you write to remove the value. That `null` is the missing value, and it is 
 [configuration](/guide/configuration#the-missing-value) replaces it for the whole app, and a
 state replaces it for itself with `missing`.
 
-```ts
+```ts twoslash
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const page = useRouteState({ key: 'page', parser: parseAsInteger, missing: undefined })
 ```
 
@@ -115,7 +146,7 @@ Returning `null` from `parse` is how a parser says the string is not a value it 
 `null` belongs to the parser and stays `null` whatever the missing value of the app is; the
 state is what turns the answer into the default or the missing value.
 
-```ts
+```ts twoslash
 import { defineParser } from 'usewagen'
 
 export const parseAsSlug = defineParser<string>({
@@ -132,20 +163,65 @@ and `unwrapDefault`, which reads a default that may have been given as a functio
 A parser can be passed by name instead of by value, which keeps the definition out of the
 component and the same definition in one place.
 
-```ts
+```ts twoslash
+// @filename: parsers/slug.ts
+import { defineParser } from 'usewagen'
+
+export const parseAsSlug = defineParser<string>({
+  parse: raw => (/^[a-z0-9-]+$/.test(raw) ? raw : null),
+})
+
+// @filename: main.ts
+// ---cut---
 import { createWagen } from 'usewagen'
 import { parseAsSlug } from './parsers/slug'
 
 createWagen({ parsers: { parseAsSlug } })
 ```
 
-```ts
+```ts twoslash
+// @filename: parsers/slug.ts
+import { defineParser } from 'usewagen'
+
+export const parseAsSlug = defineParser<string>({
+  parse: raw => (/^[a-z0-9-]+$/.test(raw) ? raw : null),
+})
+
+// @filename: usewagen-parsers.ts
+export {}
+
+declare module 'usewagen' {
+  interface CustomParsers {
+    parseAsSlug: (typeof import('./parsers/slug'))['parseAsSlug']
+  }
+}
+
+// @filename: main.ts
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const slug = useRouteState({ key: 'slug', parser: { name: 'parseAsSlug' } })
 ```
 
 A default travels with the name where the state needs one.
 
-```ts
+```ts twoslash
+// @filename: parsers/sort.ts
+import { parseAsStringLiteral } from 'usewagen'
+
+export const parseAsSort = parseAsStringLiteral(['asc', 'desc'])
+
+// @filename: usewagen-parsers.ts
+export {}
+
+declare module 'usewagen' {
+  interface CustomParsers {
+    parseAsSort: (typeof import('./parsers/sort'))['parseAsSort']
+  }
+}
+
+// @filename: main.ts
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const sort = useRouteState({ key: 'sort', parser: { name: 'parseAsSort', defaultValue: 'asc' } })
 ```
 

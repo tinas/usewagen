@@ -1,83 +1,31 @@
 {
-  "name": "usewagen",
-  "version": "0.3.1",
-  "description": "Reactive state for URL and storage in Vue.",
-  "keywords": [
-    "composables",
-    "localstorage",
-    "query-params",
-    "search-params",
-    "sessionstorage",
-    "storage",
-    "type-safe",
-    "url-state",
-    "vue",
-    "vue-router"
-  ],
-  "homepage": "https://usewagen.dev",
-  "bugs": {
-    "url": "https://github.com/tinas/usewagen/issues"
-  },
-  "license": "MIT",
-  "author": "Ahmet Tinastepe <ahmettinastepe0@gmail.com>",
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/tinas/usewagen.git"
-  },
-  "files": [
-    "client.d.ts",
-    "dist"
-  ],
+  "name": "usewagen-monorepo",
+  "version": "0.0.0",
+  "private": true,
   "type": "module",
-  "exports": {
-    ".": "./dist/index.mjs",
-    "./router": "./dist/router/index.mjs",
-    "./storage": "./dist/storage/index.mjs",
-    "./vite": "./dist/vite/index.mjs",
-    "./package.json": "./package.json",
-    "./client": {
-      "types": "./client.d.ts"
-    }
-  },
-  "publishConfig": {
-    "access": "public"
-  },
   "scripts": {
-    "build": "vp pack",
-    "dev": "vp pack --watch",
-    "lint:fix": "vp lint --fix && vp fmt",
-    "test": "vp test",
-    "check": "vp check",
-    "prepublishOnly": "vp run build",
+    "ready": "vp check && vp run -r test && vp run -r build",
     "prepare": "vp config",
-    "docs:dev": "pnpm --filter docs dev",
-    "docs:build": "pnpm --filter docs build",
-    "docs:preview": "pnpm --filter docs preview"
+    "docs:dev": "vp run docs#dev",
+    "docs:build": "vp run docs#build",
+    "docs:preview": "vp run docs#preview",
+    "changeset": "changeset",
+    "version-packages": "changeset version && vp fmt",
+    "release": "vp run ready && changeset publish"
   },
   "devDependencies": {
-    "@types/node": "^26.1.1",
-    "typescript": "^7.0.2",
-    "vite": "catalog:",
+    "@changesets/changelog-github": "catalog:",
+    "@changesets/cli": "catalog:",
     "vite-plus": "catalog:"
-  },
-  "peerDependencies": {
-    "vite": "^7.3.0 || ^8.0.0",
-    "vue": "^3.5.0 || ^4.0.0",
-    "vue-router": "^4.0.0 || ^5.0.0"
-  },
-  "peerDependenciesMeta": {
-    "vite": {
-      "optional": true
-    },
-    "vue-router": {
-      "optional": true
-    }
   },
   "devEngines": {
     "packageManager": {
       "name": "pnpm",
-      "version": "11.25.0",
+      "version": "12.24.0",
       "onFail": "download"
     }
+  },
+  "engines": {
+    "node": ">=22.18.0"
   }
 }

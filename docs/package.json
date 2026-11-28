@@ -1,15 +1,29 @@
 {
   "name": "docs",
+  "version": "0.0.0",
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "vitepress dev",
-    "build": "vitepress build",
+    "api": "typedoc",
+    "dev": "typedoc && vitepress dev",
+    "build": "typedoc && vue-tsc --noEmit && vitepress build",
     "preview": "vitepress preview"
   },
+  "dependencies": {
+    "usewagen": "workspace:*",
+    "vue": "catalog:",
+    "vue-router": "catalog:"
+  },
   "devDependencies": {
-    "vitepress": "2.0.0-alpha.19",
-    "vitepress-plugin-group-icons": "^1.7.6",
-    "vue-router": "^5.2.0"
+    "@shikijs/vitepress-twoslash": "4.6.0",
+    "@types/node": "catalog:",
+    "typedoc": "catalog:",
+    "typedoc-plugin-markdown": "catalog:",
+    "typedoc-vitepress-theme": "catalog:",
+    "typescript": "~5.9.3",
+    "vite": "catalog:",
+    "vitepress": "2.0.0-alpha.21",
+    "vitepress-plugin-group-icons": "^1.8.2",
+    "vue-tsc": "catalog:"
   }
 }

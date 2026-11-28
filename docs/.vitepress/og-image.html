@@ -1,0 +1,231 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      @font-face {
+        font-family: 'Inter';
+        src: url('../node_modules/vitepress/dist/client/theme-default/fonts/inter-roman-latin.woff2')
+          format('woff2');
+        font-weight: 100 900;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+      }
+      body {
+        width: 1200px;
+        height: 630px;
+        overflow: hidden;
+        font-family: 'Inter', -apple-system, sans-serif;
+        color: #f2f5f4;
+        background:
+          radial-gradient(circle at 88% 12%, rgba(66, 184, 131, 0.2), transparent 42%),
+          radial-gradient(circle at 8% 100%, rgba(53, 73, 94, 0.45), transparent 45%),
+          radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px) 0 0 / 26px 26px,
+          #0f1413;
+      }
+      .frame {
+        height: 100%;
+        padding: 64px 72px;
+        display: grid;
+        grid-template-columns: 1fr 470px;
+        gap: 48px;
+        align-items: center;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 34px;
+      }
+      .brand svg {
+        width: 50px;
+        height: 50px;
+      }
+      .brand span {
+        font-size: 34px;
+        font-weight: 700;
+        color: #42b883;
+        letter-spacing: -0.01em;
+      }
+      h1 {
+        margin: 0 0 24px;
+        font-size: 66px;
+        line-height: 1.06;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+      h1 em {
+        font-style: normal;
+        white-space: nowrap;
+        color: #42b883;
+      }
+      p {
+        margin: 0 0 36px;
+        font-size: 27px;
+        line-height: 1.42;
+        color: #a7b3b8;
+        max-width: 560px;
+      }
+      .chips {
+        display: flex;
+        gap: 12px;
+      }
+      .chips span {
+        font-size: 19px;
+        font-weight: 500;
+        color: #cfe9dd;
+        padding: 7px 16px;
+        border: 1px solid rgba(66, 184, 131, 0.35);
+        border-radius: 999px;
+        background: rgba(66, 184, 131, 0.06);
+      }
+      .card {
+        background: rgba(22, 29, 29, 0.92);
+        border: 1px solid #2a3536;
+        border-radius: 20px;
+        padding: 24px 26px 22px;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+        font-family: ui-monospace, 'SF Mono', Menlo, monospace;
+      }
+      .source {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 44px;
+        padding: 0 14px;
+        border-radius: 10px;
+        border: 1px solid #2a3536;
+        background: rgba(255, 255, 255, 0.035);
+        font-size: 19px;
+        color: #a7b3b8;
+        white-space: pre;
+      }
+      .source + .rows {
+        margin-top: 6px;
+      }
+      .rows + .source {
+        margin-top: 16px;
+      }
+      .label {
+        font-family: 'Inter', sans-serif;
+        font-size: 15px;
+        font-weight: 600;
+        color: #7f9cb8;
+      }
+      .source b {
+        font-weight: 500;
+        color: #42b883;
+      }
+      .row {
+        display: flex;
+        align-items: center;
+        height: 46px;
+        font-size: 22px;
+        white-space: pre;
+      }
+      .g {
+        color: #4b5a5c;
+      }
+      .name {
+        width: 96px;
+        color: #e5ecea;
+      }
+      .value {
+        color: #e7c787;
+      }
+      .number {
+        color: #d19a66;
+      }
+      .tag {
+        margin-left: auto;
+        font-size: 14px;
+        font-weight: 500;
+        padding: 4px 10px;
+        border-radius: 999px;
+        color: #c6d4ce;
+        background: #33403f;
+      }
+      .focus {
+        margin: 0 -12px;
+        padding: 0 12px;
+        border-radius: 12px;
+        background: rgba(66, 184, 131, 0.1);
+        outline: 1.5px solid rgba(66, 184, 131, 0.65);
+      }
+      .focus .tag {
+        color: #ffffff;
+        background: #249252;
+      }
+      .code {
+        margin-top: 16px;
+        padding-top: 16px;
+        border-top: 1px solid #2a3536;
+        font-size: 19px;
+        color: #a7b3b8;
+        white-space: pre;
+      }
+      .code b {
+        font-weight: 500;
+        color: #42b883;
+      }
+      .code i {
+        font-style: normal;
+        color: #5d6d70;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="frame">
+      <div>
+        <div class="brand">
+          <svg viewBox="60 229 880 543" fill="none">
+            <path
+              d="M498.127 411.241L476.907 353.823L434.468 229H676.624V261.454H601.73L724.057 625.937L840.142 261.454H762.752V229H940C940 233.161 939.584 237.322 938.752 241.482C937.92 254.797 930.014 261.454 915.036 261.454C898.392 263.118 882.582 275.184 867.603 297.653L711.574 771.979H670.383C653.74 771.979 640.841 769.067 631.688 763.242C620.87 755.752 607.139 728.291 590.496 680.859L498.127 411.241Z"
+              fill="#41B883"
+            />
+            <path
+              d="M348.341 229V261.454H273.447L394.525 624.688L476.908 353.823L498.128 411.241L382.043 771.979H340.851C328.369 771.979 317.967 770.315 309.646 766.986C292.17 759.497 274.695 730.788 257.22 680.859L112.426 261.454H60V229H348.341Z"
+              fill="#7f9cb8"
+            />
+          </svg>
+          <span>usewagen</span>
+        </div>
+        <h1>Reactive state for <em>URL and storage</em></h1>
+        <p>Typed refs over your values, with the source always in charge.</p>
+        <div class="chips">
+          <span>Type-safe</span><span>v-model ready</span><span>Reactive options</span>
+        </div>
+      </div>
+      <div class="card">
+        <div class="source">
+          <span class="label">URL</span><span>/products?<b>page=2</b>&amp;sort=price</span>
+        </div>
+        <div class="rows">
+          <div class="row focus">
+            <span class="g">├─ </span><span class="name">page</span><span class="number">2</span
+            ><span class="tag">number</span>
+          </div>
+          <div class="row">
+            <span class="g">└─ </span><span class="name">sort</span
+            ><span class="value">'price'</span><span class="tag">'name' | 'price'</span>
+          </div>
+        </div>
+        <div class="source">
+          <span class="label">localStorage</span><span>app:theme = dark</span>
+        </div>
+        <div class="rows">
+          <div class="row">
+            <span class="g">└─ </span><span class="name">theme</span
+            ><span class="value">'dark'</span><span class="tag">'light' | 'dark'</span>
+          </div>
+        </div>
+        <div class="code"><b>page</b>.value++ <i>// ?page=3</i></div>
+      </div>
+    </div>
+  </body>
+</html>

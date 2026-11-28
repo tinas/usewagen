@@ -1,0 +1,22 @@
+{
+  "compilerOptions": {
+    "target": "es2023",
+    "module": "esnext",
+    "lib": ["es2023", "dom", "dom.iterable"],
+    "types": ["node"],
+    "skipLibCheck": true,
+    "moduleResolution": "bundler",
+    "verbatimModuleSyntax": true,
+    "moduleDetection": "force",
+    "noEmit": true,
+    "strict": true,
+    "noUnusedLocals": true,
+    "paths": {
+      "usewagen": ["../packages/usewagen/src/index.ts"],
+      "usewagen/router": ["../packages/usewagen/src/router/index.ts"],
+      "usewagen/storage": ["../packages/usewagen/src/storage/index.ts"],
+      "usewagen/vite": ["../packages/usewagen/src/vite/index.ts"]
+    }
+  },
+  "include": [".vitepress/**/*.ts", ".vitepress/**/*.vue", "examples/**/*.vue"]
+}

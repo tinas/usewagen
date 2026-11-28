@@ -23,7 +23,22 @@ yarn add usewagen
 The composables run without any setup. Installing the plugin is what gives the whole app one
 set of defaults, so a key prefix or a history mode is decided once instead of at every call.
 
-```ts [main.ts]
+```ts twoslash [main.ts]
+// @filename: shims.d.ts
+declare module '*.vue' {
+  import type { DefineComponent } from 'vue'
+
+  const component: DefineComponent
+  export default component
+}
+
+// @filename: router.ts
+import { createRouter, createWebHistory } from 'vue-router'
+
+export const router = createRouter({ history: createWebHistory(), routes: [] })
+
+// @filename: main.ts
+// ---cut---
 import { createApp } from 'vue'
 import { createWagen } from 'usewagen'
 import App from './App.vue'
@@ -37,7 +52,7 @@ const wagen = createWagen({
 createApp(App).use(router).use(wagen).mount('#app')
 ```
 
-[Instance](/api/wagen) lists everything the configuration takes.
+[WagenConfig](/api/usewagen/type-aliases/WagenConfig) lists everything the configuration takes.
 
 ## A value in the URL
 
@@ -69,7 +84,7 @@ people share.
 Filters rarely come one at a time. `useRouteStates` describes a group and gives back a ref
 per key, plus a `set` that writes a patch.
 
-```ts
+```ts twoslash
 import { parseAsInteger } from 'usewagen'
 import { useRouteStates } from 'usewagen/router'
 

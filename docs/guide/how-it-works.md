@@ -5,7 +5,11 @@ that string into a value, and a ref that reads and writes through both. The URL 
 browser storage are different places, but a state over either one is built the same way and
 behaves the same way.
 
-```ts
+```ts twoslash
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+import { useLocalStorage } from 'usewagen/storage'
+// ---cut---
 const page = useRouteState({ key: 'page', parser: parseAsInteger.withDefault(1) })
 const theme = useLocalStorage({ key: 'theme' })
 ```
@@ -44,7 +48,12 @@ your component as an error.
 
 Reading the ref parses the source, and writing it serializes the value back.
 
-```ts
+```ts twoslash
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+const page = useRouteState({ key: 'page', parser: parseAsInteger.withDefault(1) })
+// ---cut---
 page.value // 1, read from a URL that carries no param
 page.value++ // ?page=2
 ```
