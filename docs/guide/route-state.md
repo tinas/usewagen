@@ -30,7 +30,9 @@ the state and the name of the param.
 A parser turns the param into the value you want to work with, and decides the type of the
 ref along the way.
 
-```ts
+```ts twoslash
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 import { parseAsArrayOf, parseAsInteger, parseAsString } from 'usewagen'
 
 const page = useRouteState({ key: 'page', parser: parseAsInteger.withDefault(1) })
@@ -48,7 +50,13 @@ and how to write your own.
 
 Writing the ref writes the URL.
 
-```ts
+```ts twoslash
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+const q = useRouteState({ key: 'q' })
+const page = useRouteState({ key: 'page', parser: parseAsInteger.withDefault(1) })
+// ---cut---
 page.value = 2 // ?page=2
 q.value = '' // ?q=
 q.value = null // the param is gone
@@ -65,14 +73,25 @@ Writing the default takes the param out instead of writing it, since a missing p
 reads as the default, so a shared link carries what the user changed and nothing else.
 `clearOnDefault: false` writes it like any other value.
 
-```ts
+```ts twoslash
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+const page = useRouteState({ key: 'page', parser: parseAsInteger.withDefault(1) })
+// ---cut---
 page.value = 1 // the param is gone, and page.value is still 1
 ```
 
 Writes made in the same tick are collected and applied as one navigation, so a page number
 and a filter that change together update the URL once rather than twice.
 
-```ts
+```ts twoslash
+import { parseAsArrayOf, parseAsInteger, parseAsString } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+const page = useRouteState({ key: 'page', parser: parseAsInteger.withDefault(1) })
+const tags = useRouteState({ key: 'tags', parser: parseAsArrayOf(parseAsString) })
+// ---cut---
 page.value = 2
 tags.value = ['vue']
 // /?page=2&tags=vue
@@ -98,7 +117,7 @@ the route on every access instead.
 `useRouteStates` describes a group of params, returns a ref per key and adds three functions
 for working with the group as a whole.
 
-```ts
+```ts twoslash
 import { parseAsInteger, parseAsString } from 'usewagen'
 import { useRouteStates } from 'usewagen/router'
 
@@ -119,7 +138,16 @@ keys it does not mention alone, `reset` puts every key back to its default, and 
 gives the current values as a plain object, typed key by key. Both `set` and `reset` take a
 history mode for that one call.
 
-```ts
+```ts twoslash
+import { parseAsInteger, parseAsString } from 'usewagen'
+import { useRouteStates } from 'usewagen/router'
+
+const filters = useRouteStates([
+  { key: 'page', parser: parseAsInteger.withDefault(1) },
+  { key: 'q' },
+  { key: 'sort', parser: parseAsString },
+])
+// ---cut---
 filters.set({ page: 2 }, { history: 'push' })
 ```
 
@@ -136,7 +164,7 @@ reactive like every other option.
 `routeStateOptions` returns the options you hand it with their types intact, so a definition
 can live where the feature lives and be used from more than one component.
 
-```ts [filters.ts]
+```ts twoslash [filters.ts]
 import { parseAsInteger, parseAsString } from 'usewagen'
 import { routeStateOptions } from 'usewagen/router'
 
@@ -148,7 +176,22 @@ export const pageOptions = routeStateOptions({
 export const queryOptions = routeStateOptions({ key: 'q', parser: parseAsString })
 ```
 
-```ts
+```ts twoslash
+// @filename: filters.ts
+import { parseAsInteger, parseAsString } from 'usewagen'
+import { routeStateOptions } from 'usewagen/router'
+
+export const pageOptions = routeStateOptions({
+  key: 'page',
+  parser: parseAsInteger.withDefault(1),
+})
+
+export const queryOptions = routeStateOptions({ key: 'q', parser: parseAsString })
+
+// @filename: main.ts
+import { useRouteState, useRouteStates } from 'usewagen/router'
+import { pageOptions, queryOptions } from './filters'
+// ---cut---
 const page = useRouteState(pageOptions)
 const filters = useRouteStates([pageOptions, queryOptions])
 ```
@@ -162,13 +205,15 @@ option that does not exist is a type error rather than a key that is quietly ign
 The query string is not the only part of a URL that holds state. `source: 'params'` reads
 and writes the dynamic segments of the matched route instead.
 
-```ts
+```ts twoslash
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const id = useRouteState({ key: 'id', source: 'params' })
 ```
 
 `useRouteHash` covers the fragment, keeping the leading `#` as part of the value.
 
-```ts
+```ts twoslash
 import { useRouteHash } from 'usewagen/router'
 
 const hash = useRouteHash()

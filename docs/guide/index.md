@@ -6,7 +6,10 @@ a ref over it.
 A page number in the address bar is read, parsed, watched and written back by hand, and the
 copy in memory has to be kept in step with the route on both sides.
 
-```ts
+```ts twoslash
+import { ref, watch } from 'vue'
+import { useRoute, useRouter } from 'vue-router'
+// ---cut---
 const route = useRoute()
 const router = useRouter()
 
@@ -21,7 +24,10 @@ watch(
 
 The same state, with the reading, the parsing and the writing behind it:
 
-```ts
+```ts twoslash
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+// ---cut---
 const page = useRouteState({ key: 'page', parser: parseAsInteger.withDefault(1) })
 ```
 
@@ -31,7 +37,9 @@ always do.
 
 The browser storage takes the same shape.
 
-```ts
+```ts twoslash
+import { useLocalStorage } from 'usewagen/storage'
+// ---cut---
 const theme = useLocalStorage({ key: 'theme' })
 ```
 

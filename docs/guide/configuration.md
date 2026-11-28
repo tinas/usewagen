@@ -4,7 +4,18 @@
 optional: without it the composables use the same defaults, and the first call creates an
 instance on its own.
 
-```ts [main.ts]
+```ts twoslash [main.ts]
+// @filename: shims.d.ts
+declare module '*.vue' {
+  import type { DefineComponent } from 'vue'
+
+  const component: DefineComponent
+  export default component
+}
+
+// @filename: main.ts
+declare function report(error: unknown): void
+// ---cut---
 import { createApp } from 'vue'
 import { createWagen } from 'usewagen'
 import App from './App.vue'
@@ -26,7 +37,9 @@ back button undoes.
 The configuration is also where a storage is replaced outright, which is how a test or a
 server run swaps in something that is not the browser's.
 
-```ts
+```ts twoslash
+import { createWagen } from 'usewagen'
+// ---cut---
 import { createMemoryStorage } from 'usewagen/storage'
 
 createWagen({ storage: { session: createMemoryStorage() } })
@@ -35,7 +48,7 @@ createWagen({ storage: { session: createMemoryStorage() } })
 Parsers used by name are registered here as well. See
 [Parsers](/guide/parsers#using-a-parser-by-name).
 
-[Instance](/api/wagen) lists every option with its default.
+[WagenConfig](/api/usewagen/type-aliases/WagenConfig) lists every option with its default.
 
 ## The missing value
 
@@ -49,7 +62,14 @@ to be a module, which is what the `export {}` is for; without it the block decla
 of its own in place of the package instead of adding to it. The Vite plugin regenerates the
 `usewagen.d.ts` it writes, so the block goes in a file of your own.
 
-```ts [env.d.ts]
+```ts twoslash [env.d.ts]
+// @filename: main.ts
+import { createWagen } from 'usewagen'
+
+createWagen({ missing: undefined })
+
+// @filename: env.ts
+// ---cut---
 export {}
 
 declare module 'usewagen' {
@@ -61,7 +81,19 @@ declare module 'usewagen' {
 
 The value goes to the instance.
 
-```ts [main.ts]
+```ts twoslash [main.ts]
+// @filename: env.ts
+export {}
+
+declare module 'usewagen' {
+  interface Register {
+    missing: undefined
+  }
+}
+
+// @filename: main.ts
+import { createWagen } from 'usewagen'
+// ---cut---
 const wagen = createWagen({ missing: undefined })
 ```
 
@@ -82,7 +114,7 @@ an app that changes the type installs one.
 `useWagen` hands a component the active instance, which carries the registered parsers, the
 resolved router defaults and the storage instances the composables write through.
 
-```ts
+```ts twoslash
 import { useWagen } from 'usewagen'
 
 const { storage } = useWagen()
@@ -102,7 +134,7 @@ active one, which is what a test does between two cases.
 `defineWagenConfig` returns the object it is given, and exists so that a configuration can
 live in its own file without losing its types.
 
-```ts [wagen.config.ts]
+```ts twoslash [wagen.config.ts]
 import { defineWagenConfig } from 'usewagen'
 
 export default defineWagenConfig({

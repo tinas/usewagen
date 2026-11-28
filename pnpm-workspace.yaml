@@ -1,17 +1,41 @@
 packages:
   - docs
+  - packages/*
+
+catalogMode: prefer
 
 catalog:
-  vite: npm:@voidzero-dev/vite-plus-core@latest
-  vitest: 4.1.9
-  vite-plus: latest
+  '@changesets/changelog-github': 2.0.0
+  '@changesets/cli': 3.1.0
+  '@types/node': ^26.6.11
+  typedoc: 0.28.20
+  typedoc-plugin-markdown: 4.14.1
+  typedoc-vitepress-theme: 1.1.4
+  typescript: ^7.0.2
+  vite: npm:@voidzero-dev/vite-plus-core@8.3.8001
+  vite-plus: 1.8.0
+  vue: ^3.5.46
+  vue-router: ^5.5.3
+  vue-tsc: ^3.3.14
 overrides:
-  vite: 'catalog:'
-  vitest: 'catalog:'
+  vite@*: 'catalog:'
 peerDependencyRules:
   allowAny:
     - vite
-    - vitest
   allowedVersions:
     vite: '*'
-    vitest: '*'
+minimumReleaseAgeExclude:
+  - '@changesets/apply-release-plan@8.2.0'
+  - '@changesets/assemble-release-plan@7.1.0'
+  - '@changesets/changelog-git@1.0.1'
+  - '@changesets/changelog-github@2.0.0'
+  - '@changesets/cli@3.1.0'
+  - '@changesets/config@4.1.0'
+  - '@changesets/get-dependents-graph@3.0.1'
+  - '@changesets/git@4.0.2'
+  - '@changesets/parse@1.1.0'
+  - '@changesets/pre@3.0.1'
+  - '@changesets/read@1.1.0'
+  - '@changesets/should-skip-package@1.0.1'
+  - '@changesets/types@7.1.0'
+  - '@changesets/write@1.1.0'

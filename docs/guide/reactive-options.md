@@ -6,7 +6,12 @@ any of those, which is what makes these composables rather than plain functions.
 exception is `parser`, which takes everything but a getter, for a reason
 [explained below](#a-parser-that-follows-the-app).
 
-```ts
+```ts twoslash
+import type { Ref } from 'vue'
+import { useLocalStorage } from 'usewagen/storage'
+
+declare const user: Ref<{ id: string }>
+// ---cut---
 useLocalStorage({ key: 'theme' })
 useLocalStorage({ key: () => `theme:${user.value.id}` })
 useLocalStorage(() => ({ key: `theme:${user.value.id}` }))
@@ -20,7 +25,12 @@ hand to a Vue utility works here as well.
 A per user setting, a tenant taken from the route, a document being edited: the key is as
 much data as the value is.
 
-```ts
+```ts twoslash
+import type { Ref } from 'vue'
+import { useLocalStorage } from 'usewagen/storage'
+
+declare const user: Ref<{ id: string }>
+// ---cut---
 const settings = useLocalStorage({ key: () => `settings:${user.value.id}` })
 ```
 
@@ -31,7 +41,13 @@ left behind is still there when they come back.
 In the URL the name of the param is `urlKey`, and `key` stays the name of the state in your
 code.
 
-```ts
+```ts twoslash
+import type { Ref } from 'vue'
+import { parseAsInteger } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+declare const tenant: Ref<string>
+// ---cut---
 const page = useRouteState({
   key: 'page',
   urlKey: () => `${tenant.value}_page`,
@@ -43,7 +59,12 @@ const page = useRouteState({
 
 Where a value is kept can be decided while the app runs, the same way.
 
-```ts
+```ts twoslash
+import type { Ref } from 'vue'
+import { useStorage } from 'usewagen/storage'
+
+declare const isGuest: Ref<boolean>
+// ---cut---
 const draft = useStorage({
   key: 'draft',
   storage: () => (isGuest.value ? 'session' : 'local'),
@@ -60,7 +81,13 @@ group was created.
 A value whose type depends on something else needs a parser that depends on the same thing.
 A filter over a column is the usual case: a number for one column, a string for the next.
 
-```ts
+```ts twoslash
+import { computed, type Ref } from 'vue'
+import { parseAsInteger, parseAsString } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+declare const column: Ref<{ numeric: boolean }>
+// ---cut---
 const parser = computed(() => (column.value.numeric ? parseAsInteger : parseAsString))
 const value = useRouteState({ key: 'value', parser })
 ```
@@ -74,7 +101,13 @@ that does not. Every function has a `name` of its own, and TypeScript matches
 position would stop your editor from offering them as you type. A getter around the whole
 options object keeps the parser reactive all the same.
 
-```ts
+```ts twoslash
+import type { Ref } from 'vue'
+import { parseAsInteger, parseAsString } from 'usewagen'
+import { useRouteState } from 'usewagen/router'
+
+declare const column: Ref<{ numeric: boolean }>
+// ---cut---
 const value = useRouteState(() => ({
   key: 'value',
   parser: column.value.numeric ? parseAsInteger : parseAsString,

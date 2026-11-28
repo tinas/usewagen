@@ -25,7 +25,7 @@ is gone when that tab closes.
 
 `useStorage` is the form that takes the storage as an option, for a state that has to choose.
 
-```ts
+```ts twoslash
 import { useStorage } from 'usewagen/storage'
 
 const seen = useStorage({ key: 'seen', storage: 'session' })
@@ -36,7 +36,14 @@ const seen = useStorage({ key: 'seen', storage: 'session' })
 A storage holds strings and nothing else, so anything that is not a string needs a parser to
 get in and out of one.
 
-```ts
+```ts twoslash
+import { useLocalStorage, useSessionStorage } from 'usewagen/storage'
+
+interface Draft {
+  title: string
+  body: string
+}
+// ---cut---
 import { parseAsBoolean, parseAsJson } from 'usewagen'
 
 const collapsed = useLocalStorage({ key: 'collapsed', parser: parseAsBoolean.withDefault(false) })
@@ -51,7 +58,11 @@ default instead of a broken value.
 
 The entry is written the moment you assign, and every ref over that key follows.
 
-```ts
+```ts twoslash
+import { useLocalStorage } from 'usewagen/storage'
+
+const theme = useLocalStorage({ key: 'theme' })
+// ---cut---
 theme.value = 'dark' // theme=dark
 theme.value = '' // the entry holds an empty string
 theme.value = null // the entry is removed
@@ -76,7 +87,11 @@ turned storage off for the site. The ref keeps reading back the value you assign
 screen stays consistent with what the user did, and `onError` is what tells you the write
 did not land.
 
-```ts
+```ts twoslash
+import { createWagen } from 'usewagen'
+
+declare function report(error: unknown): void
+// ---cut---
 createWagen({ storage: { onError: error => report(error) } })
 ```
 
@@ -102,7 +117,7 @@ after mount.
 `defineStorageState` is the same state without the ref and without a component to live in,
 which is what module level code, a plain function or a store needs.
 
-```ts
+```ts twoslash
 import { defineStorageState } from 'usewagen/storage'
 
 export const themeState = defineStorageState({ key: 'theme' })
@@ -116,6 +131,10 @@ It takes the same options as `useStorage` with plain values, and adds `subscribe
 that has to react to a change on its own. Handing the state to `useStorage` gives a ref over
 it, so a component works with the same state the rest of the app does.
 
-```ts
+```ts twoslash
+import { defineStorageState, useStorage } from 'usewagen/storage'
+
+const themeState = defineStorageState({ key: 'theme' })
+// ---cut---
 const theme = useStorage(themeState)
 ```

@@ -1,13 +1,32 @@
+import type { DefaultTheme } from 'vitepress'
+
+import { transformerTwoslash } from '@shikijs/vitepress-twoslash'
+import { existsSync, readFileSync } from 'node:fs'
 import { fileURLToPath, URL } from 'node:url'
+import ts from 'typescript'
 import { defineConfig } from 'vitepress'
 import { groupIconMdPlugin, groupIconVitePlugin } from 'vitepress-plugin-group-icons'
 
-const src = (path: string) => fileURLToPath(new URL(`../../src/${path}`, import.meta.url))
+import { isModule, markdownPagesPlugin, writeMarkdownPages } from './page-markdown'
 
-// https://vitepress.dev/reference/site-config
+const DESCRIPTION = 'Reactive state for URL and storage in Vue.'
+
+const SITE_URL = 'https://usewagen.dev'
+
+const REPOSITORY = 'https://github.com/tinas/usewagen'
+
+const PACKAGE_SOURCES = {
+  'usewagen/router': packageSource('router/index.ts'),
+  'usewagen/storage': packageSource('storage/index.ts'),
+  'usewagen/vite': packageSource('vite/index.ts'),
+  'usewagen': packageSource('index.ts'),
+}
+
+const API_SIDEBAR_FILE = new URL('../api/typedoc-sidebar.json', import.meta.url)
+
 export default defineConfig({
   title: 'usewagen',
-  description: 'Reactive state for URL and storage in Vue.',
+  description: DESCRIPTION,
 
   cleanUrls: true,
 
@@ -57,29 +76,7 @@ export default defineConfig({
       '/api/': [
         {
           text: 'API Reference',
-          items: [{ text: 'Overview', link: '/api/' }],
-        },
-        {
-          text: 'usewagen',
-          items: [
-            { text: 'Instance', link: '/api/wagen' },
-            { text: 'Parsers', link: '/api/parsers' },
-          ],
-        },
-        {
-          text: 'usewagen/router',
-          items: [{ text: 'Router', link: '/api/router' }],
-        },
-        {
-          text: 'usewagen/storage',
-          items: [
-            { text: 'Storage', link: '/api/storage' },
-            { text: 'Storage Instances', link: '/api/storage-instances' },
-          ],
-        },
-        {
-          text: 'usewagen/vite',
-          items: [{ text: 'Vite Plugin', link: '/api/vite' }],
+          items: [{ text: 'Overview', link: '/api/' }, ...apiSidebar()],
         },
       ],
 
@@ -98,50 +95,91 @@ export default defineConfig({
       ],
     },
 
-    socialLinks: [{ icon: 'github', link: 'https://github.com/tinas/usewagen' }],
+    editLink: {
+      pattern: `${REPOSITORY}/edit/main/docs/:path`,
+      text: 'Edit this page on GitHub',
+    },
+
+    socialLinks: [{ icon: 'github', link: REPOSITORY }],
 
     search: { provider: 'local' },
 
-    editLink: {
-      pattern: 'https://github.com/tinas/usewagen/edit/main/docs/:path',
-    },
+    outline: { level: [2, 3] },
 
     footer: {
       message: 'Released under the MIT License.',
       copyright: 'Copyright © 2026-present Ahmet Tinastepe',
     },
   },
+
+  buildEnd: siteConfig => writeMarkdownPages(siteConfig, SITE_URL),
+
+  transformPageData(pageData) {
+    if (pageData.relativePath.startsWith('api/')) {
+      pageData.frontmatter.editLink = false
+    }
+  },
+
   head: [
     ['link', { rel: 'icon', href: '/favicon.svg', sizes: 'any', type: 'image/svg+xml' }],
     ['meta', { name: 'author', content: 'Ahmet Tinastepe' }],
+    ['meta', { property: 'og:type', content: 'website' }],
+    ['meta', { property: 'og:url', content: SITE_URL }],
     ['meta', { property: 'og:title', content: 'usewagen' }],
-    ['meta', { property: 'og:description', content: 'Reactive state for URL and storage in Vue.' }],
-    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+    ['meta', { property: 'og:description', content: DESCRIPTION }],
+    ['meta', { name: 'twitter:card', content: 'summary' }],
     ['meta', { name: 'twitter:creator', content: '@tinasdev' }],
-    [
-      'meta',
-      { name: 'viewport', content: 'width=device-width, initial-scale=1.0, viewport-fit=cover' },
-    ],
   ],
+
   markdown: {
     theme: {
-      dark: 'one-dark-pro',
       light: 'github-light',
+      dark: 'one-dark-pro',
     },
-
+    codeTransformers: [
+      transformerTwoslash({
+        twoslashOptions: {
+          compilerOptions: {
+            strict: true,
+            moduleResolution: ts.ModuleResolutionKind.Bundler,
+            paths: {
+              vite: [fileURLToPath(new URL('../node_modules/vite', import.meta.url))],
+              ...Object.fromEntries(
+                Object.entries(PACKAGE_SOURCES).map(([name, source]) => [name, [source]]),
+              ),
+            },
+          },
+        },
+      }),
+    ],
     config(md) {
       md.use(groupIconMdPlugin)
     },
   },
+
   vite: {
-    plugins: [groupIconVitePlugin()],
+    plugins: [groupIconVitePlugin(), markdownPagesPlugin(SITE_URL)],
     resolve: {
       dedupe: ['vue', 'vue-router'],
-      alias: {
-        'usewagen/router': src('router/index.ts'),
-        'usewagen/storage': src('storage/index.ts'),
-        'usewagen': src('index.ts'),
-      },
+      alias: PACKAGE_SOURCES,
     },
   },
 })
+
+function packageSource(path: string): string {
+  return fileURLToPath(new URL(`../../packages/usewagen/src/${path}`, import.meta.url))
+}
+
+function apiSidebar(): Array<DefaultTheme.SidebarItem> {
+  if (!existsSync(API_SIDEBAR_FILE)) return []
+
+  const modules: Array<DefaultTheme.SidebarItem> = JSON.parse(
+    readFileSync(API_SIDEBAR_FILE, 'utf8'),
+  )
+  return modules.flatMap(module => [
+    { ...module, items: module.items?.filter(item => !isModule(item)) },
+    ...(module.items ?? [])
+      .filter(isModule)
+      .map(item => ({ ...item, text: `${module.text}/${item.text}` })),
+  ])
+}
